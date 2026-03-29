@@ -63,12 +63,3 @@ Stores the individual diary posts tied to specific rooms and authors.
 4.  **Security & State Management:** The app uses strict `Cache-Control` headers (`no-store, no-cache, must-revalidate, private`) on protected routes. This ensures that if a user clicks `/logout`, their session is destroyed and they cannot use the browser's back button to view cached sensitive data.
 
 ---
-
-## 💻 Local Installation & Setup
-
-Follow these steps to run the Mutual Diary project on your local machine:
-
-**1. Clone the repository**
-```bash
-git clone [https://github.com/your-username/mutual-diary.git](https://github.com/your-username/mutual-diary.git)
-cd mutual-diary
