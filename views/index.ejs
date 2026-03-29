@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mutual Diary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1a1209;
+            --paper: #f5efe6;
+            --sepia: #8b6f47;
+            --sepia-light: #c4a882;
+            --sepia-pale: #f0e6d3;
+            --red: #9b2335;
+            --line: #d4c4a8;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--paper);
+            font-family: 'Lora', serif;
+            color: var(--ink);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background-image: repeating-linear-gradient(0deg, transparent, transparent 29px, rgba(180,160,120,0.13) 30px);
+            pointer-events: none; z-index: 0;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            top: 18px; left: 18px; right: 18px; bottom: 18px;
+            border: 1px solid var(--line);
+            pointer-events: none; z-index: 0;
+        }
+        .page-wrapper {
+            position: relative; z-index: 1;
+            text-align: center;
+            animation: fadeUp 0.8s ease both;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .eyebrow {
+            font-style: italic;
+            color: var(--sepia-light);
+            font-size: 0.82rem;
+            letter-spacing: 0.15em;
+            margin-bottom: 16px;
+        }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3.2rem, 9vw, 6rem);
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+        h1 em { font-style: italic; color: var(--red); }
+        .tagline {
+            font-style: italic;
+            color: var(--sepia);
+            font-size: 1rem;
+            margin-bottom: 52px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-group form { display: inline; }
+        button { font-family: 'Lora', serif; cursor: pointer; }
+
+        .btn-primary {
+            padding: 13px 34px;
+            font-size: 0.95rem;
+            font-style: italic;
+            background: var(--ink);
+            color: var(--paper);
+            border: 2px solid var(--ink);
+            transition: background 0.22s, transform 0.18s, box-shadow 0.18s;
+        }
+        .btn-primary:hover {
+            background: var(--red);
+            border-color: var(--red);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(155,35,53,0.22);
+        }
+        .btn-secondary {
+            padding: 13px 34px;
+            font-size: 0.95rem;
+            font-style: italic;
+            background: transparent;
+            color: var(--ink);
+            border: 2px solid var(--sepia-light);
+            transition: background 0.22s, border-color 0.22s, transform 0.18s;
+        }
+        .btn-secondary:hover {
+            background: var(--sepia-pale);
+            border-color: var(--sepia);
+            transform: translateY(-2px);
+        }
+        .rule { width: 48px; height: 1px; background: var(--line); margin: 40px auto; }
+        .footnote {
+            font-style: italic;
+            color: var(--sepia-light);
+            font-size: 0.76rem;
+            letter-spacing: 0.06em;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <p class="eyebrow">— shared memories, written together —</p>
+        <h1>Mutual<br><em>Diary</em></h1>
+        <p class="tagline">A private space for those who share.</p>
+        <div class="btn-group">
+            <form action="/add" method="GET">
+                <button class="btn-primary" type="submit">✦ Create a Room</button>
+            </form>
+            <form action="/look" method="GET">
+                <button class="btn-secondary" type="submit">↳ Enter a Room</button>
+            </form>
+        </div>
+        <div class="rule"></div>
+        <p class="footnote">Keep your seed &amp; password safe — they cannot be changed.</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find you diary room</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1a1209;
+            --paper: #f5efe6;
+            --sepia: #8b6f47;
+            --sepia-light: #c4a882;
+            --sepia-pale: #f0e6d3;
+            --red: #9b2335;
+            --line: #d4c4a8;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--paper);
+            font-family: 'Lora', serif;
+            color: var(--ink);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background-image: repeating-linear-gradient(0deg, transparent, transparent 29px, rgba(180,160,120,0.12) 30px);
+            pointer-events: none;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            top: 18px; left: 18px; right: 18px; bottom: 18px;
+            border: 1px solid var(--line);
+            pointer-events: none;
+        }
+
+        /* ── card ── */
+        .card {
+            position: relative; z-index: 1;
+            background: #fff;
+            border: 1px solid var(--line);
+            padding: 48px 44px;
+            max-width: 460px; width: 100%;
+            box-shadow: 4px 4px 0 var(--line), 8px 8px 0 rgba(0,0,0,0.04);
+            animation: slideIn 0.65s ease both;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(18px) scale(0.98); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        /* sepia spine */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; bottom: 0;
+            width: 6px;
+            background: var(--sepia);
+        }
+
+        /* ── back button ── */
+        button:has(a[href="/"]) {
+            background: none; border: none;
+            padding: 0; margin-bottom: 32px;
+            cursor: pointer;
+        }
+        button > a {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            font-size: 0.85rem;
+            color: var(--sepia);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        button:has(a[href="/"]):hover > a { color: var(--red); }
+
+        /* ── heading ── */
+        .card-label {
+            font-style: italic;
+            color: var(--sepia-light);
+            font-size: 0.75rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 28px;
+            line-height: 1.1;
+        }
+
+        /* ── inputs ── */
+        input[type="text"] {
+            display: block;
+            width: 100%;
+            padding: 11px 14px;
+            margin-bottom: 16px;
+            border: 1px solid var(--line);
+            background: var(--paper);
+            font-family: 'Lora', serif;
+            font-size: 0.93rem;
+            color: var(--ink);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input[type="text"]:focus {
+            border-color: var(--sepia);
+            box-shadow: 0 0 0 3px rgba(139,111,71,0.1);
+        }
+        input::placeholder { color: var(--sepia-light); font-style: italic; }
+
+        /* ── submit ── */
+        button[name="submit"] {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            background: var(--sepia);
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            font-style: italic;
+            border: none;
+            cursor: pointer;
+            letter-spacing: 0.04em;
+            transition: background 0.22s, transform 0.18s;
+        }
+        button[name="submit"]:hover {
+            background: var(--ink);
+            transform: translateY(-1px);
+        }
+
+        /* ── validator / error message ── */
+        h3 {
+            margin-top: 20px;
+            font-family: 'Lora', serif;
+            font-weight: 400;
+            font-style: italic;
+            font-size: 0.85rem;
+            color: var(--red);
+            padding: 10px 14px;
+            background: #fdf0f0;
+            border-left: 3px solid var(--red);
+            line-height: 1.5;
+        }
+        /* hide h3 if empty */
+        h3:empty { display: none; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <button><a href="/">← Back</a></button>
+
+    <div class="card-label">Returning</div>
+    <h2>Find Your Room</h2>
+
+    <form action="/user" method="POST">
+        <input type="text" id="room_seed" name="room_seed" value="#" placeholder="seed" required>
+        <input type="text" name="room_password" id="pass" placeholder="password">
+        <button name="submit">Enter Room ↳</button>
+    </form>
+    <h3><%=find_check%></h3>
+</div>
+
+<script>
+    //# default for input and no space 
+const seedInput = document.getElementById('room_seed');
+    seedInput.addEventListener('input', function() {
+    let val = this.value;
+    if (!val.startsWith('#')) {
+        val = '#' + val;
+    }
+    let prefix = '#';
+    let restOfText = val.substring(1).replace(/#/g, '').replace(/\s/g, '').toLowerCase();;
+    this.value = prefix + restOfText;
+});
+seedInput.addEventListener('keydown', function(e) {
+    if (e.key === ' ') {
+        e.preventDefault();
+    }
+    if (e.key === '#') {
+        e.preventDefault();
+    }
+    if (this.selectionStart === 1 && e.key === 'Backspace') {
+        e.preventDefault();
+    }
+});
+</script>
+</body>
+</html>
